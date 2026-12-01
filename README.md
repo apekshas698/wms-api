@@ -4,8 +4,8 @@ Django REST Framework backend for the 5×5 warehouse (A1 = transfer point, 24 st
 The main project documentation (overview, design decisions, AI usage, test results) lives in the
 **UI repository**: `README.md`, `DESIGN.md`, `AI_USAGE.md`.
 
-- UI repository: `<UI_REPO_URL>`
-- Hosted API: `<HOSTED_API_URL>` (health: `<HOSTED_API_URL>/health/`)
+- UI repository: `https://github.com/apekshas698/wms-ui`
+- Hosted API: `https://wms-api-eh76.onrender.com` (health: `https://wms-api-eh76.onrender.com/health/`)
 
 ## Runtime
 
