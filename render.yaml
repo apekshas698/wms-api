@@ -1,0 +1,40 @@
+# Render Blueprint (free plan). Secrets marked sync:false are entered in the
+# Render dashboard, never committed. DATABASE_URL points at a free Neon
+# Postgres database (Render's own free Postgres expires after 30 days).
+services:
+  - type: web
+    name: wms-api
+    runtime: python
+    plan: free
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      python manage.py collectstatic --noinput &&
+      python manage.py migrate --noinput &&
+      python manage.py seed_demo
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.20
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: EVAL_ADMIN_USERNAME
+        value: demo_admin
+      - key: EVAL_ADMIN_PASSWORD
+        sync: false
+      - key: EVAL_AUDITOR_USERNAME
+        value: demo_auditor
+      - key: EVAL_AUDITOR_PASSWORD
+        sync: false
+      - key: EVAL_TECHNICIAN_USERNAME
+        value: demo_technician
+      - key: EVAL_TECHNICIAN_PASSWORD
+        sync: false
